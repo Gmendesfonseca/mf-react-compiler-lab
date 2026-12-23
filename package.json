@@ -1,0 +1,28 @@
+{
+  "name": "mf-react-compiler-lab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:load": "node scripts/check-load.mjs"
+  },
+  "dependencies": {
+    "@module-federation/bridge-react": "2.9.7",
+    "@module-federation/runtime": "2.9.7",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@module-federation/vite": "1.26.2",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@vitejs/plugin-react": "6.4.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "oxc-transform-react": "0.164.0",
+    "playwright": "1.66.1",
+    "vite": "8.4.5"
+  }
+}
