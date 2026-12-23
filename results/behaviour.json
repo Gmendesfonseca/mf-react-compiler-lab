@@ -1,0 +1,137 @@
+{
+  "summary": {
+    "loaded": {
+      "none": true,
+      "babel": false,
+      "oxc": false
+    },
+    "errors": {
+      "none": [],
+      "babel": [],
+      "oxc": []
+    },
+    "babelBehavesLikeUncompiled": false,
+    "oxcBehavesLikeUncompiled": false,
+    "sameRemoteOutput": false,
+    "sameHostOutput": true,
+    "compilerRan": true
+  },
+  "outputs": {
+    "host-none": "5f42e1e2538f",
+    "remote-none": "dc0ec10b6760",
+    "host-babel": "dc142f2fd59a",
+    "remote-babel": "f19a6d54385e",
+    "host-oxc": "dc142f2fd59a",
+    "remote-oxc": "2b74c686306e"
+  },
+  "steps": [
+    {
+      "step": "mounted",
+      "values": [
+        "{\"count\":0,\"external\":0,\"deferred\":null,\"isPending\":false,\"measured\":true}"
+      ],
+      "lazy": [
+        "0/0"
+      ],
+      "portal": [
+        "0"
+      ],
+      "refInRender": [
+        "ok"
+      ],
+      "boundary": [],
+      "field": [
+        ""
+      ],
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "step": "used",
+      "values": [
+        "{\"count\":2,\"external\":1,\"deferred\":2,\"isPending\":false,\"measured\":true}"
+      ],
+      "lazy": [
+        "0/2"
+      ],
+      "portal": [
+        "2"
+      ],
+      "refInRender": [
+        "ok"
+      ],
+      "boundary": [],
+      "field": [
+        "filled"
+      ],
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "step": "error caught",
+      "values": [
+        "{\"count\":2,\"external\":1,\"deferred\":2,\"isPending\":false,\"measured\":true}"
+      ],
+      "lazy": [
+        "0/2"
+      ],
+      "portal": [
+        "2"
+      ],
+      "refInRender": [
+        "ok"
+      ],
+      "boundary": [
+        "caught"
+      ],
+      "field": [
+        "filled"
+      ],
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "step": "unmounted",
+      "values": [],
+      "lazy": [],
+      "portal": [],
+      "refInRender": [],
+      "boundary": [],
+      "field": [],
+      "rows": []
+    },
+    {
+      "step": "mounted again",
+      "values": [
+        "{\"count\":0,\"external\":1,\"deferred\":null,\"isPending\":false,\"measured\":true}"
+      ],
+      "lazy": [
+        "0/0"
+      ],
+      "portal": [
+        "0"
+      ],
+      "refInRender": [
+        "ok"
+      ],
+      "boundary": [],
+      "field": [
+        ""
+      ],
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ]
+}

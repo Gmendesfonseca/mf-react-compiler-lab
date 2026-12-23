@@ -1,0 +1,28 @@
+[
+  {
+    "compiler": "none",
+    "leak": false,
+    "loaded": true,
+    "bytesPerMount": 918,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  },
+  {
+    "compiler": "babel",
+    "leak": false,
+    "loaded": false
+  },
+  {
+    "compiler": "oxc",
+    "leak": false,
+    "loaded": false
+  },
+  {
+    "compiler": "none",
+    "leak": true,
+    "loaded": true,
+    "bytesPerMount": 20964,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  }
+]

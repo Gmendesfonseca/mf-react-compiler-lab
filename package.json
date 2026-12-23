@@ -7,7 +7,10 @@
   "engines": { "node": ">=22.12" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check:load": "node scripts/check-load.mjs"
+    "check:load": "node scripts/check-load.mjs",
+    "check:behaviour": "node scripts/check-behaviour.mjs",
+    "check:dev": "node scripts/check-dev.mjs",
+    "check:memory": "node scripts/check-memory.mjs"
   },
   "dependencies": {
     "@module-federation/bridge-react": "2.9.7",

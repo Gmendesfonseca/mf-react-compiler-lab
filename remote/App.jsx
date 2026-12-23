@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { Features } from './Features.jsx';
 
 const Theme = createContext('light');
 
@@ -13,6 +14,8 @@ export function App({ label }) {
 
   useEffect(() => {
     window.__remoteUseState = useState;
+    // Control for the memory check: keep every mount alive on purpose.
+    window.__leak?.push(new Array(5000).fill(items));
   }, []);
 
   return (
@@ -20,6 +23,7 @@ export function App({ label }) {
       <h1 data-testid="label">{label}</h1>
       <button onClick={() => setItems(current => [...current, current.length + 1])}>add</button>
       <Total items={items} />
+      <Features />
     </Theme>
   );
 }

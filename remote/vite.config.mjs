@@ -23,7 +23,9 @@ const remoteShares = process.env.REMOTE_SHARES ?? 'family';
 
 export default defineConfig({
   root: import.meta.dirname,
-  base: `/${process.env.REMOTE_DIR ?? 'remote-none'}/`,
+  cacheDir: process.env.CACHE_DIR,
+  base: process.env.ORIGIN ? '/' : `/${process.env.REMOTE_DIR ?? 'remote-none'}/`,
+  server: { origin: process.env.ORIGIN, cors: true },
   plugins: [
     ...reactPlugins(),
     federation({
@@ -31,6 +33,7 @@ export default defineConfig({
       filename: 'remoteEntry.js',
       manifest: true,
       dts: false,
+      dev: { remoteHmr: true },
       exposes: { './export-app': './export-app.jsx' },
       shareStrategy: 'loaded-first',
       shared: shares[remoteShares],

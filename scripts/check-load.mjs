@@ -1,7 +1,7 @@
 // Question 1: does a compiled remote load, and does it depend on the host sharing react/compiler-runtime?
-import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { COMPILERS } from '../compiler.mjs';
+import { save } from './results.mjs';
 import { serve } from './serve.mjs';
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -41,7 +41,7 @@ cases.push(['none', 'none', '']);
 
 const results = await Promise.all(cases.map(args => probe(...args)));
 await browser.close();
-writeFileSync(new URL('../results/load.json', import.meta.url), `${JSON.stringify(results, null, 2)}\n`);
+save('load', results);
 console.table(results.map(({ errors, ...row }) => ({ ...row, errors: errors.length })));
 for (const message of new Set(results.flatMap(row => row.errors))) console.log('-', message);
 if (results.at(-1).loaded) throw new Error('control failed: the remote loaded without any shared React');
