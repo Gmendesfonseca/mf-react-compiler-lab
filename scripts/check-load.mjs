@@ -39,11 +39,7 @@ const cases = COMPILERS.flatMap(host =>
 // Control: a host that shares nothing must fail, otherwise "loaded" proves nothing.
 cases.push(['none', 'none', '']);
 
-// More pages than this at once makes Chromium run out of resources, which looks like a failed load.
-const CONCURRENCY = 6;
-const results = [];
-for (let start = 0; start < cases.length; start += CONCURRENCY)
-  results.push(...(await Promise.all(cases.slice(start, start + CONCURRENCY).map(args => probe(...args)))));
+const results = await Promise.all(cases.map(args => probe(...args)));
 await browser.close();
 writeFileSync(new URL('../results/load.json', import.meta.url), `${JSON.stringify(results, null, 2)}\n`);
 console.table(results.map(({ errors, ...row }) => ({ ...row, errors: errors.length })));
