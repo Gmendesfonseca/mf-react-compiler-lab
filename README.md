@@ -30,12 +30,27 @@ never sets the dispatcher on that copy, so the first compiled component throws. 
 **Workaround.** Share `react/compiler-runtime` on both sides. If the host does not provide it, the remote still builds
 and then fails in the browser.
 
-## Still to measure
+**Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687), with a fix
+proposed in [#1690](https://github.com/module-federation/vite/pull/1690).
 
-- [ ] A second copy of React or broken hooks in larger component trees
-- [ ] Dev server with a cold and a warm Vite cache, and hot reload
-- [ ] Memory after mounting and unmounting the remote many times
-- [ ] Output and behaviour differences between Babel and Oxc
+## With the proposed fix
+
+Measured with a package built locally from the PR's commit `3b4b6386`. Raw data: [`results/pr-1690`](./results/pr-1690).
+
+| Question | 1.26.2 | With #1690 |
+| --- | --- | --- |
+| Compiled remote loads without sharing `react/compiler-runtime` | crashes | works |
+| Hooks, context, Suspense, portals, transitions and error boundaries behave as uncompiled | does not load | same |
+| Dev server, cold and warm Vite cache | does not load | works, one React |
+| Hot reload of a remote file (`dev.remoteHmr: true`) | does not load | works, state kept |
+| Heap growth per mount and unmount | does not load | about 0.9 kB, same as uncompiled |
+
+- **Still fails, with or without the fix:** a remote that lists `react/compiler-runtime` as `import: false` while the host
+  does not provide it. The error is `d is not a function` (minified), which does not name the missing share.
+- **Babel and Oxc** behave the same in every check. The host output is identical. The remote output differs: Oxc moves two
+  closures that capture variables into small factory functions, and Babel leaves them inline.
+- **Heap growth** is uneven between runs and also there without a compiler, so it is not caused by it. The check detects a
+  deliberate leak of 5,000 array items per mount.
 
 ## Run it
 
@@ -44,9 +59,14 @@ npm install
 npx playwright install chromium-headless-shell
 npm run build
 npm run check:load
+npm run check:behaviour
+npm run check:dev
+npm run check:memory
 ```
 
-`check:load` includes a control: a host that shares nothing must fail to load the remote. Set `CHROMIUM_PATH` to use a
+Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.
+
+Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH` to use a
 browser you already have.
 
 Versions are pinned in [`package.json`](./package.json): `@module-federation/vite` 1.26.2, Vite 8.4.5, React 19.2.9,

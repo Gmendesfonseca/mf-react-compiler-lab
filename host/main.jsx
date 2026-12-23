@@ -8,6 +8,7 @@ import { createRemoteAppComponent } from '@module-federation/bridge-react/base';
 import { Shell } from './Shell.jsx';
 
 // ?remote=<compiler>[-shared-runtime|-fallback]  which remote build to load
+// ?entry=<url>            a remote on another origin, such as its dev server
 // ?share=react,runtime    what the host provides; "react" is the React family, "runtime" is react/compiler-runtime
 const query = new URLSearchParams(location.search);
 const remote = query.get('remote') ?? 'none';
@@ -22,7 +23,7 @@ const provide = lib => ({
 // No federation plugin in this build: the host is runtime-only and hands its own instances to the remote.
 const federation = createInstance({
   name: 'host',
-  remotes: [{ name: 'remote', entry: `/remote-${remote}/mf-manifest.json` }],
+  remotes: [{ name: 'remote', entry: query.get('entry') ?? `/remote-${remote}/mf-manifest.json` }],
   shareStrategy: 'loaded-first',
   shared: {
     ...(share.has('react') && {
@@ -35,6 +36,7 @@ const federation = createInstance({
   },
 });
 
+if (query.has('leak')) window.__leak = [];
 window.__hostUseState = React.useState;
 
 const RemoteApp = createRemoteAppComponent({

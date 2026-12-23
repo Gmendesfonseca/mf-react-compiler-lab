@@ -89,7 +89,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
@@ -149,7 +149,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
@@ -275,7 +275,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
@@ -335,7 +335,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
@@ -461,7 +461,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
@@ -521,7 +521,7 @@
     "share": "react",
     "loaded": false,
     "errors": [
-      "TypeError: Y is not a function"
+      "TypeError: d is not a function"
     ]
   },
   {
