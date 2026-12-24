@@ -1,0 +1,26 @@
+[
+  {
+    "compiler": "none",
+    "watch": "picked",
+    "optedOut": "picked",
+    "bothOptedOut": "picked",
+    "useWatch": "picked",
+    "rawDeclaration": "works"
+  },
+  {
+    "compiler": "babel",
+    "watch": "empty",
+    "optedOut": "empty",
+    "bothOptedOut": "picked",
+    "useWatch": "picked",
+    "rawDeclaration": "works"
+  },
+  {
+    "compiler": "oxc",
+    "watch": "empty",
+    "optedOut": "empty",
+    "bothOptedOut": "picked",
+    "useWatch": "picked",
+    "rawDeclaration": "content removed"
+  }
+]

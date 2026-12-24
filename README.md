@@ -30,12 +30,14 @@ never sets the dispatcher on that copy, so the first compiled component throws. 
 **Workaround.** Share `react/compiler-runtime` on both sides. If the host does not provide it, the remote still builds
 and then fails in the browser.
 
-**Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687), with a fix
-proposed in [#1690](https://github.com/module-federation/vite/pull/1690).
+**Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687) and fixed by
+[#1690](https://github.com/module-federation/vite/pull/1690), merged on 2026-12-23. The latest npm release, 1.26.2, does
+not include it yet.
 
-## With the proposed fix
+## With the fix
 
-Measured with a package built locally from the PR's commit `3b4b6386`. Raw data: [`results/pr-1690`](./results/pr-1690).
+Measured with packages built locally from the PR's commit `3b4b6386` ([`results/pr-1690`](./results/pr-1690)) and from the
+plugin's `main` at `26fe36b8` ([`results/main-26fe36b8`](./results/main-26fe36b8)). Both gave the same answers.
 
 | Question | 1.26.2 | With #1690 |
 | --- | --- | --- |
@@ -52,6 +54,24 @@ Measured with a package built locally from the PR's commit `3b4b6386`. Raw data:
 - **Heap growth** is uneven between runs and also there without a compiler, so it is not caused by it. The check detects a
   deliberate leak of 5,000 array items per mount.
 
+## Finding 2: some source patterns break once compiled
+
+These do not involve Module Federation. Raw data: [`results/patterns.json`](./results/patterns.json).
+
+| Pattern | Not compiled | Babel | Oxc |
+| --- | --- | --- | --- |
+| Child calls `form.watch()` on a react-hook-form `form` received as a prop | works | value never updates | value never updates |
+| Same, with `'use no memo'` in the child only | works | value never updates | value never updates |
+| Same, with `'use no memo'` in the child and in the parent that calls `useForm` | works | works | works |
+| Child calls `useWatch({ control })` | works | works | works |
+| Importing a `.d.ts` file with `?raw` | works | works | build fails, content removed |
+
+**Why `form.watch()` breaks.** `form` is the same object on every render, so the compiler caches what `form.watch()`
+returned. The compilers skip only a component that calls `useForm` and `watch` itself. Prefer `useWatch`.
+
+**Why `.d.ts?raw` breaks.** `@vitejs/plugin-react` drops the query before calling Oxc. Oxc then sees a declaration file and
+returns empty code.
+
 ## Run it
 
 ```sh
@@ -62,6 +82,7 @@ npm run check:load
 npm run check:behaviour
 npm run check:dev
 npm run check:memory
+npm run check:patterns
 ```
 
 Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.

@@ -10,7 +10,8 @@
     "check:load": "node scripts/check-load.mjs",
     "check:behaviour": "node scripts/check-behaviour.mjs",
     "check:dev": "node scripts/check-dev.mjs",
-    "check:memory": "node scripts/check-memory.mjs"
+    "check:memory": "node scripts/check-memory.mjs",
+    "check:patterns": "node scripts/check-patterns.mjs"
   },
   "dependencies": {
     "@module-federation/bridge-react": "2.9.7",
@@ -26,6 +27,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "oxc-transform-react": "0.164.0",
     "playwright": "1.66.1",
+    "react-hook-form": "7.94.0",
     "vite": "8.4.5"
   }
 }
