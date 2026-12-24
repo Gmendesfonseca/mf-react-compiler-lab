@@ -102,6 +102,10 @@ npm run check:memory
 npm run check:patterns
 ```
 
+`npm run ready` reads the saved load, behaviour and dev results and fails if a remote compiled with Oxc is not safe yet.
+CI runs it on every PR with the plugin's `main` branch, and every Monday with the newest releases of the plugin and the
+compilers too.
+
 Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.
 
 Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH`

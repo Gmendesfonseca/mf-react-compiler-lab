@@ -13,7 +13,8 @@
     "check:behaviour": "node scripts/check-behaviour.mjs",
     "check:dev": "node scripts/check-dev.mjs",
     "check:memory": "node scripts/check-memory.mjs",
-    "check:patterns": "node scripts/check-patterns.mjs"
+    "check:patterns": "node scripts/check-patterns.mjs",
+    "ready": "node scripts/ready.mjs"
   },
   "dependencies": {
     "@module-federation/bridge-react": "2.9.7",
