@@ -72,12 +72,19 @@ These do not involve Module Federation. Raw data: [`results/patterns.json`](./re
 | `useWatch({ control })`, `useFormState({ control })` | works | works |
 | TanStack Virtual, in the component that calls `useVirtualizer()` | works (skipped) | works (skipped) |
 | TanStack Virtual, `virtualizer` received as a prop | stale | stale |
+| Store getter with a stable identity, `const { get } = useStore(); get()` | stale | stale |
+| Reading the store's value with a selector or subscription | works | works |
+| `window.location` or `localStorage` read while rendering | stale | stale |
+| `localStorage` copied into state | works | works |
 | Importing a `.d.ts` file with `?raw` | works | build fails, content removed |
 
 **Why values go stale.** `form` and `virtualizer` are the same mutable object on every render, so the compiler caches what
 their methods returned. Both compilers know these libraries and skip a component that calls `useForm()` or
 `useVirtualizer()` directly, but they cannot see through a prop, a custom hook or context. In forms, subscribe with
 `useWatch` and `useFormState`.
+
+The same goes for a store getter, the URL and browser storage: the compiler assumes that a function with the same identity,
+or a browser global, always answers the same. Subscribe to the value instead, or copy it into state.
 
 **Why `.d.ts?raw` breaks.** `@vitejs/plugin-react` drops the query before calling Oxc. Oxc then sees a declaration file and
 returns empty code.

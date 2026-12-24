@@ -59,6 +59,31 @@
     "babel": "stale",
     "oxc": "stale"
   },
+  "storeGetter": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storeValue": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "locationRead": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storageRead": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storageInState": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
   "rawDeclaration": {
     "none": "works",
     "babel": "works",

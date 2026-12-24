@@ -1,5 +1,5 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useRef } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { FormProvider, useForm, useFormContext, useFormState, useWatch } from 'react-hook-form';
 
@@ -113,6 +113,66 @@ function VirtualSameComponent({ id }) {
   return <>{box(ref)}<Shown id={id} value={value} onPick={() => virtualizer.scrollToIndex(500)} /></>;
 }
 
+// A store whose getter never changes identity, as in Zustand's `get`.
+const listeners = new Set();
+let stored = 'empty';
+const store = {
+  get: () => stored,
+  set(value) {
+    stored = value;
+    for (const listener of listeners) listener();
+  },
+  subscribe(listener) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+};
+function useStore() {
+  const value = useSyncExternalStore(store.subscribe, store.get);
+  return { value, get: store.get };
+}
+function StoreGetter({ id }) {
+  const { get } = useStore();
+  return <Shown id={id} value={get()} onPick={() => store.set('picked')} />;
+}
+function StoreValue({ id }) {
+  const { value } = useStore();
+  return <Shown id={id} value={value} onPick={() => store.set('picked')} />;
+}
+// The URL, which React does not track either.
+function useSearch() {
+  const search = window.location.search;
+  return useMemo(() => new URLSearchParams(search), [search]);
+}
+function LocationRead({ id }) {
+  const [, render] = useState(0);
+  const params = useSearch();
+  const onPick = () => {
+    history.replaceState(null, '', '?picked');
+    render(count => count + 1);
+  };
+  return <Shown id={id} value={params.has('picked') ? 'picked' : 'empty'} onPick={onPick} />;
+}
+
+// Browser storage, read on every render and copied into state.
+function StorageRead({ id }) {
+  const [, render] = useState(0);
+  const value = localStorage.getItem('name') ?? 'empty';
+  const onPick = () => {
+    localStorage.setItem('name', 'picked');
+    render(count => count + 1);
+  };
+  return <Shown id={id} value={value} onPick={onPick} />;
+}
+function StorageInState({ id }) {
+  const [value, setValue] = useState(() => localStorage.getItem('other') ?? 'empty');
+  const onPick = () => {
+    localStorage.setItem('other', 'picked');
+    setValue('picked');
+  };
+  return <Shown id={id} value={value} onPick={onPick} />;
+}
+
 const patterns = {
   watchSameComponent: WatchSameComponent,
   watchFromProp: WatchFromProp,
@@ -126,6 +186,11 @@ const patterns = {
   useFormStateFromProp: UseFormStateFromProp,
   virtualSameComponent: VirtualSameComponent,
   virtualFromProp: VirtualFromProp,
+  storeGetter: StoreGetter,
+  storeValue: StoreValue,
+  locationRead: LocationRead,
+  storageRead: StorageRead,
+  storageInState: StorageInState,
 };
 
 createRoot(document.getElementById('root')).render(
