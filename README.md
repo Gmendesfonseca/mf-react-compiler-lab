@@ -58,16 +58,26 @@ plugin's `main` at `26fe36b8` ([`results/main-26fe36b8`](./results/main-26fe36b8
 
 These do not involve Module Federation. Raw data: [`results/patterns.json`](./results/patterns.json).
 
-| Pattern | Not compiled | Babel | Oxc |
-| --- | --- | --- | --- |
-| Child calls `form.watch()` on a react-hook-form `form` received as a prop | works | value never updates | value never updates |
-| Same, with `'use no memo'` in the child only | works | value never updates | value never updates |
-| Same, with `'use no memo'` in the child and in the parent that calls `useForm` | works | works | works |
-| Child calls `useWatch({ control })` | works | works | works |
-| Importing a `.d.ts` file with `?raw` | works | works | build fails, content removed |
+"Stale" means the component keeps showing the first value. Every pattern works without a compiler.
 
-**Why `form.watch()` breaks.** `form` is the same object on every render, so the compiler caches what `form.watch()`
-returned. The compilers skip only a component that calls `useForm` and `watch` itself. Prefer `useWatch`.
+| Pattern | Babel | Oxc |
+| --- | --- | --- |
+| `form.watch()` in the component that calls `useForm()` | works (skipped) | works (skipped) |
+| `form.watch()` on a `form` received as a prop | stale | stale |
+| Same, with `'use no memo'` in the child only | stale | stale |
+| Same, with `'use no memo'` in the child and the parent | works | works |
+| `watch()` returned by a custom hook | stale | stale |
+| `watch()` from `useFormContext()` | stale | stale |
+| `form.formState.errors` from a prop or a custom hook | stale | stale |
+| `useWatch({ control })`, `useFormState({ control })` | works | works |
+| TanStack Virtual, in the component that calls `useVirtualizer()` | works (skipped) | works (skipped) |
+| TanStack Virtual, `virtualizer` received as a prop | stale | stale |
+| Importing a `.d.ts` file with `?raw` | works | build fails, content removed |
+
+**Why values go stale.** `form` and `virtualizer` are the same mutable object on every render, so the compiler caches what
+their methods returned. Both compilers know these libraries and skip a component that calls `useForm()` or
+`useVirtualizer()` directly, but they cannot see through a prop, a custom hook or context. In forms, subscribe with
+`useWatch` and `useFormState`.
 
 **Why `.d.ts?raw` breaks.** `@vitejs/plugin-react` drops the query before calling Oxc. Oxc then sees a declaration file and
 returns empty code.
@@ -87,8 +97,8 @@ npm run check:patterns
 
 Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.
 
-Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH` to use a
-browser you already have.
+Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH`
+to use a browser you already have.
 
 Versions are pinned in [`package.json`](./package.json): `@module-federation/vite` 1.26.2, Vite 8.4.5, React 19.2.9,
 `babel-plugin-react-compiler` 1.0.0, `oxc-transform-react` 0.164.0.

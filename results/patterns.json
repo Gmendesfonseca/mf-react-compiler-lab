@@ -1,26 +1,67 @@
-[
-  {
-    "compiler": "none",
-    "watch": "picked",
-    "optedOut": "picked",
-    "bothOptedOut": "picked",
-    "useWatch": "picked",
-    "rawDeclaration": "works"
+{
+  "watchSameComponent": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
   },
-  {
-    "compiler": "babel",
-    "watch": "empty",
-    "optedOut": "empty",
-    "bothOptedOut": "picked",
-    "useWatch": "picked",
-    "rawDeclaration": "works"
+  "watchFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
   },
-  {
-    "compiler": "oxc",
-    "watch": "empty",
-    "optedOut": "empty",
-    "bothOptedOut": "picked",
-    "useWatch": "picked",
-    "rawDeclaration": "content removed"
+  "watchFromPropOptedOut": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "watchFromPropBothOptedOut": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "watchFromCustomHook": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "watchFromContext": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "useWatchFromProp": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "errorFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "errorFromCustomHook": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "useFormStateFromProp": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "virtualSameComponent": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "virtualFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "rawDeclaration": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "content removed"
   }
-]
+}

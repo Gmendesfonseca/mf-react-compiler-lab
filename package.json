@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:load": "node scripts/check-load.mjs",
@@ -23,6 +25,7 @@
     "@babel/core": "^7.28.0",
     "@module-federation/vite": "1.26.2",
     "@rolldown/plugin-babel": "0.3.2",
+    "@tanstack/react-virtual": "3.15.4",
     "@vitejs/plugin-react": "6.4.0",
     "babel-plugin-react-compiler": "1.0.0",
     "oxc-transform-react": "0.164.0",

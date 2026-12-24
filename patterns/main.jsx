@@ -1,50 +1,133 @@
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useForm, useWatch } from 'react-hook-form';
+import { FormProvider, useForm, useFormContext, useFormState, useWatch } from 'react-hook-form';
 
-const FIELDS = ['watch', 'optedOut', 'useWatch'];
-
-function Choice({ id, value, form }) {
+// Each pattern shows "empty" until its button changes the source, then must show "picked".
+function Shown({ id, value, onPick }) {
   return (
     <p>
-      <button onClick={() => form.setValue(id, 'picked')}>{id}</button>
+      <button onClick={onPick}>{id}</button>
       <output data-testid={id}>{value}</output>
     </p>
   );
 }
+const useNameForm = () => useForm({ defaultValues: { name: 'empty' } });
+const pick = form => () => form.setValue('name', 'picked');
+const fail = form => () => form.setError('name', { message: 'picked' });
 
-// `form` keeps the same identity between renders, so the compiler caches what `form.watch()` returned.
-function Watch({ form }) {
-  return <Choice id="watch" value={form.watch('watch')} form={form} />;
+// Children that receive the form.
+function Watch({ id, form }) {
+  return <Shown id={id} value={form.watch('name')} onPick={pick(form)} />;
 }
-function WatchOptedOut({ form }) {
+function WatchOptedOut({ id, form }) {
   'use no memo';
-  return <Choice id="optedOut" value={form.watch('optedOut')} form={form} />;
+  return <Shown id={id} value={form.watch('name')} onPick={pick(form)} />;
 }
-function UseWatch({ form }) {
-  return <Choice id="useWatch" value={useWatch({ control: form.control, name: 'useWatch' })} form={form} />;
+function UseWatch({ id, form }) {
+  const value = useWatch({ control: form.control, name: 'name' });
+  return <Shown id={id} value={value} onPick={pick(form)} />;
+}
+function FormError({ id, form }) {
+  return <Shown id={id} value={form.formState.errors.name?.message ?? 'empty'} onPick={fail(form)} />;
+}
+function UseFormState({ id, form }) {
+  const { errors } = useFormState({ control: form.control });
+  return <Shown id={id} value={errors.name?.message ?? 'empty'} onPick={fail(form)} />;
+}
+function WatchFromProp({ id }) {
+  const form = useNameForm();
+  return <Watch id={id} form={form} />;
+}
+function WatchFromPropOptedOut({ id }) {
+  const form = useNameForm();
+  return <WatchOptedOut id={id} form={form} />;
+}
+function WatchFromPropBothOptedOut({ id }) {
+  'use no memo';
+  const form = useNameForm();
+  return <WatchOptedOut id={id} form={form} />;
+}
+function UseWatchFromProp({ id }) {
+  const form = useNameForm();
+  return <UseWatch id={id} form={form} />;
+}
+function ErrorFromProp({ id }) {
+  const form = useNameForm();
+  return <FormError id={id} form={form} />;
+}
+function UseFormStateFromProp({ id }) {
+  const form = useNameForm();
+  return <UseFormState id={id} form={form} />;
 }
 
-function BothOptedOut({ form }) {
-  'use no memo';
-  return <Choice id="bothOptedOut" value={form.watch('bothOptedOut')} form={form} />;
+// The form used where it is created, through a custom hook, and through context.
+function WatchSameComponent({ id }) {
+  const form = useForm({ defaultValues: { name: 'empty' } });
+  return <Shown id={id} value={form.watch('name')} onPick={pick(form)} />;
 }
-// The parent must opt out too: a compiled parent does not re-render a child whose props are unchanged.
-function OptedOutPage() {
-  'use no memo';
-  const form = useForm({ defaultValues: { bothOptedOut: 'empty' } });
-  return <BothOptedOut form={form} />;
+function useOwnForm() {
+  const form = useNameForm();
+  return { form, watch: form.watch, errors: form.formState.errors };
 }
-
-function Page() {
-  const form = useForm({ defaultValues: Object.fromEntries(FIELDS.map(id => [id, 'empty'])) });
+function WatchFromCustomHook({ id }) {
+  const { form, watch } = useOwnForm();
+  return <Shown id={id} value={watch('name')} onPick={pick(form)} />;
+}
+function ErrorFromCustomHook({ id }) {
+  const { form, errors } = useOwnForm();
+  return <Shown id={id} value={errors.name?.message ?? 'empty'} onPick={fail(form)} />;
+}
+function ContextChild({ id }) {
+  const form = useFormContext();
+  return <Shown id={id} value={form.watch('name')} onPick={pick(form)} />;
+}
+function WatchFromContext({ id }) {
+  const form = useNameForm();
   return (
-    <>
-      <OptedOutPage />
-      <Watch form={form} />
-      <WatchOptedOut form={form} />
-      <UseWatch form={form} />
-    </>
+    <FormProvider {...form}>
+      <ContextChild id={id} />
+    </FormProvider>
   );
 }
 
-createRoot(document.getElementById('root')).render(<Page />);
+// TanStack Virtual keeps one mutable virtualizer object, like the form.
+function useRows() {
+  const box = useRef(null);
+  const virtualizer = useVirtualizer({ count: 1000, getScrollElement: () => box.current, estimateSize: () => 20 });
+  return { box, virtualizer };
+}
+const scrolled = items => (items[0]?.index > 100 ? 'picked' : 'empty');
+const box = ref => <div ref={ref} style={{ height: 100, overflow: 'auto' }}><div style={{ height: 20000 }} /></div>;
+function VirtualRows({ id, virtualizer }) {
+  return <Shown id={id} value={scrolled(virtualizer.getVirtualItems())} onPick={() => virtualizer.scrollToIndex(500)} />;
+}
+function VirtualFromProp({ id }) {
+  const rows = useRows();
+  return <>{box(rows.box)}<VirtualRows id={id} virtualizer={rows.virtualizer} /></>;
+}
+function VirtualSameComponent({ id }) {
+  const ref = useRef(null);
+  const virtualizer = useVirtualizer({ count: 1000, getScrollElement: () => ref.current, estimateSize: () => 20 });
+  const value = scrolled(virtualizer.getVirtualItems());
+  return <>{box(ref)}<Shown id={id} value={value} onPick={() => virtualizer.scrollToIndex(500)} /></>;
+}
+
+const patterns = {
+  watchSameComponent: WatchSameComponent,
+  watchFromProp: WatchFromProp,
+  watchFromPropOptedOut: WatchFromPropOptedOut,
+  watchFromPropBothOptedOut: WatchFromPropBothOptedOut,
+  watchFromCustomHook: WatchFromCustomHook,
+  watchFromContext: WatchFromContext,
+  useWatchFromProp: UseWatchFromProp,
+  errorFromProp: ErrorFromProp,
+  errorFromCustomHook: ErrorFromCustomHook,
+  useFormStateFromProp: UseFormStateFromProp,
+  virtualSameComponent: VirtualSameComponent,
+  virtualFromProp: VirtualFromProp,
+};
+
+createRoot(document.getElementById('root')).render(
+  Object.entries(patterns).map(([id, Pattern]) => <Pattern key={id} id={id} />),
+);

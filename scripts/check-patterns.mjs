@@ -5,7 +5,6 @@ import { COMPILERS, reactPlugins } from '../compiler.mjs';
 import { save } from './results.mjs';
 
 const root = new URL('../patterns/', import.meta.url).pathname;
-const FORMS = ['watch', 'optedOut', 'bothOptedOut', 'useWatch'];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 /** A `.d.ts` file imported as text. */
@@ -30,20 +29,22 @@ async function run(compiler) {
   const server = await preview({ ...config, preview: { port: 0 } });
   const page = await browser.newPage();
   await page.goto(server.resolvedUrls.local[0]);
-  const row = { compiler };
-  for (const id of FORMS) {
+  const row = {};
+  for (const id of await page.locator('output').evaluateAll(all => all.map(output => output.dataset.testid))) {
     await page.getByRole('button', { name: id, exact: true }).click();
-    await page.waitForTimeout(100);
-    row[id] = await page.getByTestId(id).textContent();
+    await page.waitForTimeout(200);
+    row[id] = (await page.getByTestId(id).textContent()) === 'picked' ? 'works' : 'stale';
   }
   await page.close();
   await server.close();
   return { ...row, rawDeclaration: await rawDeclaration(compiler) };
 }
 
-const rows = [];
-for (const compiler of COMPILERS) rows.push(await run(compiler));
+const results = {};
+for (const compiler of COMPILERS) {
+  for (const [pattern, result] of Object.entries(await run(compiler))) (results[pattern] ??= {})[compiler] = result;
+}
 await browser.close();
-save('patterns', rows);
-console.table(rows);
-if (FORMS.some(id => rows[0][id] !== 'picked') || rows[0].rawDeclaration !== 'works') throw new Error('control failed: broken without a compiler');
+save('patterns', results);
+console.table(results);
+if (Object.values(results).some(({ none }) => none !== 'works')) throw new Error('control failed: broken without a compiler');
