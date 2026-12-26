@@ -14,6 +14,7 @@
     "check:dev": "node scripts/check-dev.mjs",
     "check:memory": "node scripts/check-memory.mjs",
     "check:patterns": "node scripts/check-patterns.mjs",
+    "check:bugs": "node scripts/check-bugs.mjs",
     "ready": "node scripts/ready.mjs"
   },
   "dependencies": {
