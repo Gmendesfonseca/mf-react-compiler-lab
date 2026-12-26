@@ -1,0 +1,593 @@
+[
+  {
+    "host": "none",
+    "remote": "none",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none-shared-runtime",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "babel",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "babel",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "babel-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "none",
+    "remote": "babel-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "babel-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "babel-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "oxc",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "oxc",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "oxc-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "none",
+    "remote": "oxc-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "oxc-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "oxc-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none-shared-runtime",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "none-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "babel",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "babel",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "babel-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "babel",
+    "remote": "babel-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "babel-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "babel-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "oxc",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "oxc",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "oxc-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "babel",
+    "remote": "oxc-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "oxc-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "babel",
+    "remote": "oxc-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none-shared-runtime",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "none-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "babel",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "babel",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "babel-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "oxc",
+    "remote": "babel-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "babel-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "babel-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc-shared-runtime",
+    "share": "react",
+    "loaded": false,
+    "errors": [
+      "TypeError: d is not a function"
+    ]
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc-shared-runtime",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc-fallback",
+    "share": "react",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "oxc",
+    "remote": "oxc-fallback",
+    "share": "react,runtime",
+    "loaded": true,
+    "stateWorks": true,
+    "contextWorks": true,
+    "hostPropsReachRemote": true,
+    "sameReact": true,
+    "errors": []
+  },
+  {
+    "host": "none",
+    "remote": "none",
+    "share": "",
+    "loaded": false,
+    "errors": [
+      "TypeError: Cannot read properties of undefined (reading 'createContext')"
+    ]
+  }
+]
