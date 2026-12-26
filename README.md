@@ -30,12 +30,14 @@ never sets the dispatcher on that copy, so the first compiled component throws. 
 **Workaround.** Share `react/compiler-runtime` on both sides. If the host does not provide it, the remote still builds
 and then fails in the browser.
 
-**Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687), with a fix
-proposed in [#1690](https://github.com/module-federation/vite/pull/1690).
+**Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687) and fixed by
+[#1690](https://github.com/module-federation/vite/pull/1690), merged on 2026-12-23. The latest npm release, 1.26.2, does
+not include it yet.
 
-## With the proposed fix
+## With the fix
 
-Measured with a package built locally from the PR's commit `3b4b6386`. Raw data: [`results/pr-1690`](./results/pr-1690).
+Measured with packages built locally from the PR's commit `3b4b6386` ([`results/pr-1690`](./results/pr-1690)) and from the
+plugin's `main` at `26fe36b8` ([`results/main-26fe36b8`](./results/main-26fe36b8)). Both gave the same answers.
 
 | Question | 1.26.2 | With #1690 |
 | --- | --- | --- |
@@ -52,6 +54,41 @@ Measured with a package built locally from the PR's commit `3b4b6386`. Raw data:
 - **Heap growth** is uneven between runs and also there without a compiler, so it is not caused by it. The check detects a
   deliberate leak of 5,000 array items per mount.
 
+## Finding 2: some source patterns break once compiled
+
+These do not involve Module Federation. Raw data: [`results/patterns.json`](./results/patterns.json).
+
+"Stale" means the component keeps showing the first value. Every pattern works without a compiler.
+
+| Pattern | Babel | Oxc |
+| --- | --- | --- |
+| `form.watch()` in the component that calls `useForm()` | works (skipped) | works (skipped) |
+| `form.watch()` on a `form` received as a prop | stale | stale |
+| Same, with `'use no memo'` in the child only | stale | stale |
+| Same, with `'use no memo'` in the child and the parent | works | works |
+| `watch()` returned by a custom hook | stale | stale |
+| `watch()` from `useFormContext()` | stale | stale |
+| `form.formState.errors` from a prop or a custom hook | stale | stale |
+| `useWatch({ control })`, `useFormState({ control })` | works | works |
+| TanStack Virtual, in the component that calls `useVirtualizer()` | works (skipped) | works (skipped) |
+| TanStack Virtual, `virtualizer` received as a prop | stale | stale |
+| Store getter with a stable identity, `const { get } = useStore(); get()` | stale | stale |
+| Reading the store's value with a selector or subscription | works | works |
+| `window.location` or `localStorage` read while rendering | stale | stale |
+| `localStorage` copied into state | works | works |
+| Importing a `.d.ts` file with `?raw` | works | build fails, content removed |
+
+**Why values go stale.** `form` and `virtualizer` are the same mutable object on every render, so the compiler caches what
+their methods returned. Both compilers know these libraries and skip a component that calls `useForm()` or
+`useVirtualizer()` directly, but they cannot see through a prop, a custom hook or context. In forms, subscribe with
+`useWatch` and `useFormState`.
+
+The same goes for a store getter, the URL and browser storage: the compiler assumes that a function with the same identity,
+or a browser global, always answers the same. Subscribe to the value instead, or copy it into state.
+
+**Why `.d.ts?raw` breaks.** `@vitejs/plugin-react` drops the query before calling Oxc. Oxc then sees a declaration file and
+returns empty code.
+
 ## Run it
 
 ```sh
@@ -62,12 +99,13 @@ npm run check:load
 npm run check:behaviour
 npm run check:dev
 npm run check:memory
+npm run check:patterns
 ```
 
 Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.
 
-Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH` to use a
-browser you already have.
+Every check has a control that must fail or differ. For `check:load` it is a host that shares nothing. Set `CHROMIUM_PATH`
+to use a browser you already have.
 
 Versions are pinned in [`package.json`](./package.json): `@module-federation/vite` 1.26.2, Vite 8.4.5, React 19.2.9,
 `babel-plugin-react-compiler` 1.0.0, `oxc-transform-react` 0.164.0.

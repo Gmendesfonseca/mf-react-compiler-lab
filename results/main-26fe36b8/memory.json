@@ -1,0 +1,34 @@
+[
+  {
+    "compiler": "none",
+    "leak": false,
+    "loaded": true,
+    "bytesPerMount": 886,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  },
+  {
+    "compiler": "babel",
+    "leak": false,
+    "loaded": true,
+    "bytesPerMount": 898,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  },
+  {
+    "compiler": "oxc",
+    "leak": false,
+    "loaded": true,
+    "bytesPerMount": 860,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  },
+  {
+    "compiler": "none",
+    "leak": true,
+    "loaded": true,
+    "bytesPerMount": 20967,
+    "nodesPerMount": 0,
+    "listenersPerMount": 0
+  }
+]
