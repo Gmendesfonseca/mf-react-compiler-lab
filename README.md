@@ -88,7 +88,20 @@ The same goes for a store getter, the URL and browser storage: the compiler assu
 or a browser global, always answers the same. Subscribe to the value instead, or copy it into state.
 
 **Why `.d.ts?raw` breaks.** `@vitejs/plugin-react` drops the query before calling Oxc. Oxc then sees a declaration file and
-returns empty code.
+returns empty code. Reported as [vitejs/vite-plugin-react#1677](https://github.com/vitejs/vite-plugin-react/issues/1677).
+
+## Finding 3: Oxc has open bugs that crash a component
+
+Each case renders one small component from [`bugs`](./bugs). Raw data: [`results/bugs.json`](./results/bugs.json).
+
+| Issue | Trigger | Babel | Oxc 0.164.0 |
+| --- | --- | --- | --- |
+| [#43](https://github.com/react/compiler/issues/43) | A function passed to a hook calls `items?.[0].run()` | works | `Cannot read properties of undefined (reading 'run')` |
+| [#54](https://github.com/react/compiler/issues/54) | A variable with the same name as a type declared before it | works | `Item is not defined` |
+| [#55](https://github.com/react/compiler/issues/55) | A variable assigned in both `try` and `catch`, never read | works | `result is not defined` |
+
+These bugs were reported by other people. When a fix is released, mark the issue as fixed in
+[`scripts/check-bugs.mjs`](./scripts/check-bugs.mjs), and the check fails if the bug comes back.
 
 ## Run it
 
@@ -101,6 +114,7 @@ npm run check:behaviour
 npm run check:dev
 npm run check:memory
 npm run check:patterns
+npm run check:bugs
 ```
 
 `npm run ready` reads the saved load, behaviour and dev results and fails if a remote compiled with Oxc is not safe yet.

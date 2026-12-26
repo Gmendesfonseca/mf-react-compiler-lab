@@ -1,0 +1,17 @@
+{
+  "43": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "Cannot read properties of undefined (reading 'run')"
+  },
+  "54": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "Item is not defined"
+  },
+  "55": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "result is not defined"
+  }
+}

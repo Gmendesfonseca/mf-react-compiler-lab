@@ -33,6 +33,7 @@ jobs:
           npm run check:behaviour
           npm run check:dev
           npm run check:patterns
+          npm run check:bugs
           npm run ready
 
   # Newest releases of everything. Red means a compiled remote is not safe to ship yet.
