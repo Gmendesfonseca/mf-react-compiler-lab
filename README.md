@@ -31,13 +31,14 @@ never sets the dispatcher on that copy, so the first compiled component throws. 
 and then fails in the browser.
 
 **Status.** Reported as [module-federation/vite#1687](https://github.com/module-federation/vite/issues/1687) and fixed by
-[#1690](https://github.com/module-federation/vite/pull/1690), merged on 2026-12-23. The latest npm release, 1.26.2, does
-not include it yet.
+[#1690](https://github.com/module-federation/vite/pull/1690), released in 1.26.3 on 2026-12-26.
+**Use 1.26.3 or later.** This repo stays pinned to 1.26.2 to keep the crash reproducible.
 
 ## With the fix
 
 Measured with packages built locally from the PR's commit `3b4b6386` ([`results/pr-1690`](./results/pr-1690)) and from the
-plugin's `main` at `26fe36b8` ([`results/main-26fe36b8`](./results/main-26fe36b8)). Both gave the same answers.
+plugin's `main` at `26fe36b8` ([`results/main-26fe36b8`](./results/main-26fe36b8)), then with the published 1.26.3
+([`results/release-1.26.3`](./results/release-1.26.3)). All three gave the same answers.
 
 | Question | 1.26.2 | With #1690 |
 | --- | --- | --- |
@@ -101,6 +102,10 @@ npm run check:dev
 npm run check:memory
 npm run check:patterns
 ```
+
+`npm run ready` reads the saved load, behaviour and dev results and fails if a remote compiled with Oxc is not safe yet.
+CI runs it on every PR with the plugin's `main` branch, and every Monday with the newest releases of the plugin and the
+compilers too.
 
 Set `RESULTS=<name>` to write to `results/<name>/`, for example when testing another build of the plugin.
 

@@ -1,0 +1,92 @@
+{
+  "watchSameComponent": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "watchFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "watchFromPropOptedOut": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "watchFromPropBothOptedOut": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "watchFromCustomHook": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "watchFromContext": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "useWatchFromProp": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "errorFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "errorFromCustomHook": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "useFormStateFromProp": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "virtualSameComponent": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "virtualFromProp": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storeGetter": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storeValue": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "locationRead": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storageRead": {
+    "none": "works",
+    "babel": "stale",
+    "oxc": "stale"
+  },
+  "storageInState": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "works"
+  },
+  "rawDeclaration": {
+    "none": "works",
+    "babel": "works",
+    "oxc": "content removed"
+  }
+}

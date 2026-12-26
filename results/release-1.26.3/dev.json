@@ -1,0 +1,59 @@
+[
+  {
+    "compiler": "none",
+    "cold": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "warm": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "hotReload": {
+      "editAlreadyThere": false,
+      "editShown": true,
+      "fullPageReload": false,
+      "stateKept": true
+    }
+  },
+  {
+    "compiler": "babel",
+    "cold": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "warm": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "hotReload": {
+      "editAlreadyThere": false,
+      "editShown": true,
+      "fullPageReload": false,
+      "stateKept": true
+    }
+  },
+  {
+    "compiler": "oxc",
+    "cold": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "warm": {
+      "loaded": true,
+      "sameReact": true,
+      "errors": []
+    },
+    "hotReload": {
+      "editAlreadyThere": false,
+      "editShown": true,
+      "fullPageReload": false,
+      "stateKept": true
+    }
+  }
+]

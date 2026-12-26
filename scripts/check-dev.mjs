@@ -11,7 +11,7 @@ const servers = new Set();
 
 function dev(dir, app, port, env) {
   const args = [`${root}node_modules/vite/bin/vite.js`, '-c', `${dir}/${app}/vite.config.mjs`, '--port', port, '--strictPort'];
-  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, ...env } });
+  const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, NO_COLOR: '1', ...env } });
   servers.add(child);
   return new Promise((resolve, reject) => {
     child.stdout.on('data', data => String(data).includes(`:${port}`) && resolve(child));

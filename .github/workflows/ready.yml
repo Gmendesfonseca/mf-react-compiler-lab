@@ -1,0 +1,51 @@
+name: Ready for compiled remotes?
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  # Unreleased plugin fixes, with the pinned versions of everything else.
+  plugin-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@v5
+      - &node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save https://pkg.pr.new/@module-federation/vite@main
+      - &browser
+        run: npx playwright install --with-deps chromium-headless-shell
+      - &checks
+        run: |
+          npm run build
+          npm run check:load
+          npm run check:behaviour
+          npm run check:dev
+          npm run check:patterns
+          npm run ready
+
+  # Newest releases of everything. Red means a compiled remote is not safe to ship yet.
+  released:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: >-
+          npm install --no-save @module-federation/vite@latest @vitejs/plugin-react@latest oxc-transform-react@latest
+          babel-plugin-react-compiler@latest
+      - *browser
+      - *checks
